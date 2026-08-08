@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,23 +15,23 @@
     /* ===================== متغيّرات الثيم (CSS Variables) ===================== */
     :root {
       /* لوحة ألوان راقية: أخضر داكن + ذهبي */
-      --brand:        #0f4c3a;
-      --brand-2:      #14664d;
-      --gold:         #c9a24b;
-      --gold-soft:    #e7d3a1;
+      --brand: #0f4c3a;
+      --brand-2: #14664d;
+      --gold: #c9a24b;
+      --gold-soft: #e7d3a1;
 
-      --bg:           #f5f7f6;
-      --surface:      #ffffff;
-      --surface-2:    #f0f3f1;
-      --text:         #16241f;
-      --text-soft:    #5c6b64;
-      --border:       #e3e8e5;
+      --bg: #f5f7f6;
+      --surface: #ffffff;
+      --surface-2: #f0f3f1;
+      --text: #16241f;
+      --text-soft: #5c6b64;
+      --border: #e3e8e5;
 
       --shadow-sm: 0 2px 8px rgba(15, 76, 58, 0.06);
       --shadow-md: 0 8px 24px rgba(15, 76, 58, 0.10);
       --shadow-lg: 0 18px 50px rgba(15, 76, 58, 0.18);
 
-      --radius:    18px;
+      --radius: 18px;
       --radius-sm: 12px;
 
       --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -39,17 +40,17 @@
     /* ===================== الوضع الليلي ===================== */
     @media (prefers-color-scheme: dark) {
       :root {
-        --brand:     #1f8b68;
-        --brand-2:   #2aa77e;
-        --gold:      #d9b967;
+        --brand: #1f8b68;
+        --brand-2: #2aa77e;
+        --gold: #d9b967;
         --gold-soft: #7a6733;
 
-        --bg:        #0e1613;
-        --surface:   #16211d;
+        --bg: #0e1613;
+        --surface: #16211d;
         --surface-2: #1d2b25;
-        --text:      #e8efec;
+        --text: #e8efec;
         --text-soft: #9db0a8;
-        --border:    #263630;
+        --border: #263630;
 
         --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
         --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
@@ -58,8 +59,16 @@
     }
 
     /* ===================== أساسيات ===================== */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -67,10 +76,21 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+
     /* الأرقام دائماً لاتينية (إنجليزية) حتى مع اللغة العربية */
-    body { font-feature-settings: "lnum" 1; }
-    img { display: block; max-width: 100%; }
-    a { color: inherit; text-decoration: none; }
+    body {
+      font-feature-settings: "lnum" 1;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
     .container {
       width: 100%;
@@ -82,29 +102,57 @@
     /* ===================== الهيدر (Hero) ===================== */
     header.hero {
       background:
-        linear-gradient(135deg, rgba(15,76,58,0.92), rgba(20,102,77,0.88)),
+        linear-gradient(135deg, rgba(15, 76, 58, 0.92), rgba(20, 102, 77, 0.88)),
         url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=70') center/cover;
       color: #fff;
       padding: 56px 0 48px;
     }
+
     .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: rgba(201, 162, 75, 0.18);
       border: 1px solid rgba(201, 162, 75, 0.5);
       color: var(--gold-soft);
-      padding: 6px 14px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 500; margin-bottom: 18px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 18px;
     }
+
     .hero h1 {
       font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
     }
-    .hero p { font-size: clamp(1rem, 2vw, 1.15rem); opacity: 0.9; max-width: 640px; }
-    .hero-stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px; }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      opacity: 0.9;
+      max-width: 640px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-top: 28px;
+    }
+
     .hero-stats .stat b {
-      display: block; font-size: 1.5rem; font-weight: 800; color: var(--gold-soft);
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold-soft);
     }
-    .hero-stats .stat span { font-size: 0.85rem; opacity: 0.85; }
+
+    .hero-stats .stat span {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
 
     /* ===================== شريط الأدوات (فلترة + بحث) ===================== */
     .toolbar {
@@ -114,319 +162,874 @@
       box-shadow: var(--shadow-md);
       padding: 18px;
       margin-top: -34px;
-      position: relative; z-index: 5;
+      position: relative;
+      z-index: 5;
     }
 
     /* الصف الأول: الفلاتر الأساسية */
     .toolbar-row {
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
     }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .filter-btn {
-      font-family: inherit; font-size: 0.92rem; font-weight: 500;
-      color: var(--text-soft); background: var(--surface-2);
-      border: 1px solid transparent; padding: 9px 18px;
-      border-radius: 999px; cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
       transition: all 0.25s var(--ease);
     }
-    .filter-btn:hover { color: var(--brand); border-color: var(--brand); }
-    .filter-btn.active { background: var(--brand); color: #fff; box-shadow: var(--shadow-sm); }
 
-    .search-box { position: relative; flex: 1 1 220px; min-width: 200px; }
-    .search-box svg {
-      position: absolute; inset-inline-start: 14px; top: 50%;
-      transform: translateY(-50%); width: 18px; height: 18px;
-      color: var(--text-soft); pointer-events: none;
+    .filter-btn:hover {
+      color: var(--brand);
+      border-color: var(--brand);
     }
+
+    .filter-btn.active {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 200px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      inset-inline-start: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+
     .search-box input {
-      width: 100%; font-family: inherit; font-size: 0.95rem;
-      color: var(--text); background: var(--surface-2);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 11px 44px 11px 16px; outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 44px 11px 16px;
+      outline: none;
       transition: border-color 0.25s, box-shadow 0.25s;
     }
-    .search-box input::placeholder { color: var(--text-soft); }
-    .search-box input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(15, 76, 58, 0.12); }
+
+    .search-box input::placeholder {
+      color: var(--text-soft);
+    }
+
+    .search-box input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(15, 76, 58, 0.12);
+    }
 
     /* قائمة المدينة المنسدلة */
     .city-select {
-      font-family: inherit; font-size: 0.95rem; color: var(--text);
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 999px; padding: 11px 16px; cursor: pointer;
-      outline: none; min-width: 150px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 16px;
+      cursor: pointer;
+      outline: none;
+      min-width: 150px;
       transition: border-color 0.25s;
     }
-    .city-select:focus { border-color: var(--brand); }
+
+    .city-select:focus {
+      border-color: var(--brand);
+    }
 
     /* زر فتح الفلاتر المتقدمة */
     .adv-toggle {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: inherit; font-size: 0.92rem; font-weight: 700;
-      color: var(--brand); background: transparent;
-      border: 1px solid var(--brand); padding: 10px 16px;
-      border-radius: 999px; cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--brand);
+      background: transparent;
+      border: 1px solid var(--brand);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
       transition: all 0.25s var(--ease);
     }
-    .adv-toggle:hover { background: var(--brand); color: #fff; }
-    .adv-toggle svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
-    .adv-toggle.open svg { transform: rotate(180deg); }
+
+    .adv-toggle:hover {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .adv-toggle svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .adv-toggle.open svg {
+      transform: rotate(180deg);
+    }
 
     /* قسم الفلاتر المتقدمة (قابل للطي) */
     .advanced {
-      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px;
-      overflow: hidden; max-height: 0; opacity: 0;
-      margin-top: 0; padding-top: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 22px;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+      padding-top: 0;
       border-top: 1px solid transparent;
       transition: max-height 0.4s var(--ease), opacity 0.3s var(--ease),
-                  margin-top 0.4s var(--ease), padding-top 0.4s var(--ease);
+        margin-top 0.4s var(--ease), padding-top 0.4s var(--ease);
     }
+
     .advanced.open {
-      max-height: 400px; opacity: 1;
-      margin-top: 18px; padding-top: 18px;
+      max-height: 400px;
+      opacity: 1;
+      margin-top: 18px;
+      padding-top: 18px;
       border-top-color: var(--border);
     }
-    @media (max-width: 760px) { .advanced { grid-template-columns: 1fr; } }
+
+    @media (max-width: 760px) {
+      .advanced {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .adv-group label.group-label {
-      display: block; font-size: 0.85rem; font-weight: 700;
-      color: var(--text); margin-bottom: 10px;
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
     }
-    .range-inputs { display: flex; align-items: center; gap: 8px; }
+
+    .range-inputs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .range-inputs input {
-      width: 100%; font-family: inherit; font-size: 0.9rem;
-      color: var(--text); background: var(--surface-2);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 9px 12px; outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      outline: none;
       transition: border-color 0.25s;
     }
-    .range-inputs input:focus { border-color: var(--brand); }
-    .range-inputs span { color: var(--text-soft); font-size: 0.9rem; }
-    .range-hint { font-size: 0.78rem; color: var(--text-soft); margin-top: 6px; }
+
+    .range-inputs input:focus {
+      border-color: var(--brand);
+    }
+
+    .range-inputs span {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+    }
+
+    .range-hint {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 6px;
+    }
 
     /* أزرار الغرف السريعة */
-    .beds-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .beds-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .bed-btn {
-      font-family: inherit; font-size: 0.88rem; font-weight: 500;
-      color: var(--text-soft); background: var(--surface-2);
-      border: 1px solid var(--border); padding: 8px 14px;
-      border-radius: 10px; cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
       transition: all 0.2s var(--ease);
     }
-    .bed-btn:hover { border-color: var(--brand); color: var(--brand); }
-    .bed-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    .bed-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .bed-btn.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
 
     /* صف أدوات سفلي: إعادة تعيين */
     .toolbar-footer {
-      display: flex; align-items: center; justify-content: flex-start;
-      gap: 12px; margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      margin-top: 16px;
     }
+
     .reset-btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-family: inherit; font-size: 0.88rem; font-weight: 500;
-      color: var(--text-soft); background: transparent;
-      border: 1px solid var(--border); padding: 9px 16px;
-      border-radius: 999px; cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
       transition: all 0.25s var(--ease);
     }
-    .reset-btn:hover { color: #c0392b; border-color: #c0392b; }
-    .reset-btn svg { width: 15px; height: 15px; }
+
+    .reset-btn:hover {
+      color: #c0392b;
+      border-color: #c0392b;
+    }
+
+    .reset-btn svg {
+      width: 15px;
+      height: 15px;
+    }
 
     /* ===================== عدّاد النتائج ===================== */
     .results-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      margin: 30px 0 18px; flex-wrap: wrap; gap: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 30px 0 18px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .results-bar h2 { font-size: 1.35rem; font-weight: 800; }
-    .results-count { font-size: 0.92rem; color: var(--text-soft); }
-    .results-count b { color: var(--brand); font-weight: 700; }
+
+    .results-bar h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .results-count {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    .results-count b {
+      color: var(--brand);
+      font-weight: 700;
+    }
 
     /* ===================== شبكة العقارات ===================== */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px; padding-bottom: 40px;
+      gap: 24px;
+      padding-bottom: 40px;
     }
-    @media (min-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 620px) and (max-width: 979px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+    @media (min-width: 980px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 620px) and (max-width: 979px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
 
     /* ===================== بطاقة العقار ===================== */
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
       box-shadow: var(--shadow-sm);
       transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
-      display: flex; flex-direction: column;
+      display: flex;
+      flex-direction: column;
     }
-    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
 
-    .card-media { position: relative; aspect-ratio: 4 / 3; cursor: pointer; overflow: hidden; }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
     .card-media img {
-      width: 100%; height: 100%; object-fit: cover;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       transition: transform 0.6s var(--ease);
     }
-    .card:hover .card-media img { transform: scale(1.07); }
 
-    .badges { position: absolute; top: 12px; inset-inline-start: 12px; display: flex; gap: 6px; z-index: 2; }
-    .badge { font-size: 0.75rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; backdrop-filter: blur(4px); }
-    .badge-type { background: rgba(15, 76, 58, 0.85); color: #fff; }
-    .badge-tag { background: rgba(201, 162, 75, 0.92); color: #fff; }
+    .card:hover .card-media img {
+      transform: scale(1.07);
+    }
+
+    .badges {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .badge-type {
+      background: rgba(15, 76, 58, 0.85);
+      color: #fff;
+    }
+
+    .badge-tag {
+      background: rgba(201, 162, 75, 0.92);
+      color: #fff;
+    }
 
     .photo-count {
-      position: absolute; bottom: 12px; inset-inline-end: 12px;
-      display: flex; align-items: center; gap: 5px;
-      background: rgba(0, 0, 0, 0.6); color: #fff;
-      font-size: 0.78rem; font-weight: 500;
-      padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(4px); z-index: 2;
+      position: absolute;
+      bottom: 12px;
+      inset-inline-end: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
     }
-    .photo-count svg { width: 14px; height: 14px; }
+
+    .photo-count svg {
+      width: 14px;
+      height: 14px;
+    }
 
     .media-hint {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(15, 76, 58, 0.35); color: #fff; font-weight: 600; font-size: 0.95rem;
-      opacity: 0; transition: opacity 0.3s var(--ease); z-index: 1;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 76, 58, 0.35);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      opacity: 0;
+      transition: opacity 0.3s var(--ease);
+      z-index: 1;
     }
+
     .media-hint span {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(0,0,0,0.45); padding: 8px 16px; border-radius: 999px; backdrop-filter: blur(4px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 8px 16px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
     }
-    .card-media:hover .media-hint { opacity: 1; }
 
-    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-    .card-title { font-size: 1.12rem; font-weight: 700; color: var(--text); }
-    .card-loc { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--text-soft); }
-    .card-loc svg { width: 16px; height: 16px; color: var(--brand); flex-shrink: 0; }
+    .card-media:hover .media-hint {
+      opacity: 1;
+    }
 
-    .specs { display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-loc {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .card-loc svg {
+      width: 16px;
+      height: 16px;
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .specs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
     .spec {
-      display: flex; align-items: center; gap: 6px; font-size: 0.85rem;
-      color: var(--text-soft); background: var(--surface-2); padding: 5px 11px; border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      background: var(--surface-2);
+      padding: 5px 11px;
+      border-radius: 8px;
     }
-    .spec svg { width: 16px; height: 16px; color: var(--brand); }
 
-    .price { font-size: 1.4rem; font-weight: 800; color: var(--brand); }
-    .price small { font-size: 0.85rem; font-weight: 500; color: var(--text-soft); }
+    .spec svg {
+      width: 16px;
+      height: 16px;
+      color: var(--brand);
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .price small {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
 
     /* أزرار التواصل - ثلاثة أزرار */
-    .card-actions { display: flex; gap: 8px; margin-top: auto; }
-    .btn {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      font-family: inherit; font-size: 0.88rem; font-weight: 700;
-      padding: 11px 8px; border-radius: var(--radius-sm); border: none; cursor: pointer;
-      transition: all 0.25s var(--ease); white-space: nowrap;
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
     }
-    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
-    .btn-wa { background: #25d366; color: #fff; }
-    .btn-wa:hover { background: #1eb857; transform: translateY(-2px); }
-    .btn-call { background: var(--surface-2); color: var(--brand); border: 1px solid var(--border); }
-    .btn-call:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
-    .btn-map { background: var(--surface-2); color: var(--gold); border: 1px solid var(--border); }
-    .btn-map:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 11px 8px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-wa {
+      background: #25d366;
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: #1eb857;
+      transform: translateY(-2px);
+    }
+
+    .btn-call {
+      background: var(--surface-2);
+      color: var(--brand);
+      border: 1px solid var(--border);
+    }
+
+    .btn-call:hover {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .btn-map {
+      background: var(--surface-2);
+      color: var(--gold);
+      border: 1px solid var(--border);
+    }
+
+    .btn-map:hover {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
 
     /* ===================== حالة لا توجد نتائج ===================== */
-    .no-results { display: none; text-align: center; padding: 70px 20px; color: var(--text-soft); }
-    .no-results.show { display: block; }
-    .no-results svg { width: 70px; height: 70px; color: var(--border); margin-bottom: 16px; }
-    .no-results h3 { font-size: 1.3rem; color: var(--text); margin-bottom: 6px; }
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 70px 20px;
+      color: var(--text-soft);
+    }
+
+    .no-results.show {
+      display: block;
+    }
+
+    .no-results svg {
+      width: 70px;
+      height: 70px;
+      color: var(--border);
+      margin-bottom: 16px;
+    }
+
+    .no-results h3 {
+      font-size: 1.3rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
 
     /* ===================== معرض الصور (Lightbox) ===================== */
     .lightbox {
-      position: fixed; inset: 0; z-index: 1000;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(8, 15, 12, 0.92); backdrop-filter: blur(6px);
-      opacity: 0; visibility: hidden;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 15, 12, 0.92);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
       transition: opacity 0.35s var(--ease), visibility 0.35s var(--ease);
       padding: 20px;
     }
-    .lightbox.open { opacity: 1; visibility: visible; }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
 
     .lb-close {
-      position: absolute; top: 20px; inset-inline-end: 20px;
-      width: 46px; height: 46px; border-radius: 50%;
-      background: rgba(255,255,255,0.12); border: none; color: #fff; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; transition: background 0.25s;
+      position: absolute;
+      top: 20px;
+      inset-inline-end: 20px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s;
     }
-    .lb-close:hover { background: rgba(255,255,255,0.25); }
-    .lb-close svg { width: 24px; height: 24px; }
 
-    .lb-counter { color: #fff; font-size: 0.95rem; font-weight: 500; margin-bottom: 14px; background: rgba(255,255,255,0.12); padding: 5px 16px; border-radius: 999px; }
+    .lb-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .lb-close svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .lb-counter {
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 16px;
+      border-radius: 999px;
+    }
 
     .lb-stage {
-      position: relative; display: flex; align-items: center; justify-content: center;
-      width: 100%; max-width: 900px; flex: 1; max-height: 65vh;
-      touch-action: pan-y;          /* نتحكّم نحن بالسحب الأفقي عبر JS */
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 900px;
+      flex: 1;
+      max-height: 65vh;
+      touch-action: pan-y;
+      /* نتحكّم نحن بالسحب الأفقي عبر JS */
     }
+
     .lb-img {
-      max-width: 100%; max-height: 65vh; border-radius: var(--radius-sm);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5); object-fit: contain;
+      max-width: 100%;
+      max-height: 65vh;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
       animation: lbFade 0.4s var(--ease);
-      will-change: transform;       /* تحسين أداء السحب */
-      -webkit-user-select: none; user-select: none;
+      will-change: transform;
+      /* تحسين أداء السحب */
+      -webkit-user-select: none;
+      user-select: none;
       -webkit-user-drag: none;
     }
-    @keyframes lbFade { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+
+    @keyframes lbFade {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
 
     .lb-nav {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      width: 50px; height: 50px; border-radius: 50%;
-      background: rgba(255,255,255,0.15); border: none; color: #fff; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: background 0.25s, transform 0.25s;
     }
-    .lb-nav:hover { background: var(--gold); }
-    .lb-nav svg { width: 26px; height: 26px; }
-    .lb-prev { inset-inline-end: 12px; }
-    .lb-next { inset-inline-start: 12px; }
 
-    .lb-thumbs { display: flex; gap: 10px; margin-top: 18px; max-width: 100%; overflow-x: auto; padding: 6px 2px; scrollbar-width: thin; }
-    .lb-thumb {
-      width: 78px; height: 58px; border-radius: 8px; object-fit: cover; cursor: pointer;
-      opacity: 0.55; border: 3px solid transparent;
-      transition: opacity 0.25s, border-color 0.25s; flex-shrink: 0;
+    .lb-nav:hover {
+      background: var(--gold);
     }
-    .lb-thumb:hover { opacity: 0.85; }
-    .lb-thumb.active { opacity: 1; border-color: var(--gold); }
+
+    .lb-nav svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .lb-prev {
+      inset-inline-end: 12px;
+    }
+
+    .lb-next {
+      inset-inline-start: 12px;
+    }
+
+    .lb-thumbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 6px 2px;
+      scrollbar-width: thin;
+    }
+
+    .lb-thumb {
+      width: 78px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+      opacity: 0.55;
+      border: 3px solid transparent;
+      transition: opacity 0.25s, border-color 0.25s;
+      flex-shrink: 0;
+    }
+
+    .lb-thumb:hover {
+      opacity: 0.85;
+    }
+
+    .lb-thumb.active {
+      opacity: 1;
+      border-color: var(--gold);
+    }
 
     /* مؤشرات النقاط (dots) — تظهر على الجوال كبديل مريح للأسهم/المصغّرات */
-    .lb-dots { display: none; gap: 8px; margin-top: 14px; justify-content: center; }
+    .lb-dots {
+      display: none;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+
     .lb-dot {
-      width: 8px; height: 8px; padding: 0; border: none; border-radius: 50%;
-      background: rgba(255,255,255,0.35); cursor: pointer;
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
       transition: background 0.25s var(--ease), width 0.25s var(--ease);
     }
-    .lb-dot.active { background: var(--gold); width: 22px; border-radius: 999px; }
+
+    .lb-dot.active {
+      background: var(--gold);
+      width: 22px;
+      border-radius: 999px;
+    }
+
     @media (max-width: 760px) {
-      .lb-dots  { display: flex; }
-      .lb-thumbs { display: none; }   /* على الجوال نكتفي بالنقاط لتوفير المساحة */
+      .lb-dots {
+        display: flex;
+      }
+
+      .lb-thumbs {
+        display: none;
+      }
+
+      /* على الجوال نكتفي بالنقاط لتوفير المساحة */
     }
 
     /* ===================== الفوتر ===================== */
-    footer { background: var(--brand); color: #fff; margin-top: 40px; padding: 46px 0 26px; }
-    .footer-top {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
-      padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.15);
+    footer {
+      background: var(--brand);
+      color: #fff;
+      margin-top: 40px;
+      padding: 46px 0 26px;
     }
-    .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-logo {
-      width: 48px; height: 48px; border-radius: 12px; background: var(--gold);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--brand); font-weight: 800; font-size: 1.4rem;
-    }
-    .footer-brand h3 { font-size: 1.25rem; font-weight: 800; }
-    .footer-brand p { font-size: 0.88rem; opacity: 0.8; }
 
-    .socials { display: flex; gap: 12px; flex-wrap: wrap; }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 1.4rem;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      opacity: 0.8;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .social {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: rgba(255,255,255,0.12);
-      display: flex; align-items: center; justify-content: center; color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
       transition: transform 0.25s var(--ease), background 0.25s;
     }
-    .social:hover { transform: translateY(-4px); background: var(--gold); color: var(--brand); }
-    .social svg { width: 20px; height: 20px; }
 
-    .copyright { text-align: center; font-size: 0.85rem; opacity: 0.75; padding-top: 22px; }
+    .social:hover {
+      transform: translateY(-4px);
+      background: var(--gold);
+      color: var(--brand);
+    }
 
-    body.lb-lock { overflow: hidden; }
+    .social svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.75;
+      padding-top: 22px;
+    }
+
+    body.lb-lock {
+      overflow: hidden;
+    }
   </style>
 </head>
 
@@ -437,7 +1040,8 @@
     <div class="container">
       <span class="hero-badge">🏛️ عقارات مختارة في جميع مناطق المملكة</span>
       <h1>اعثر على منزل أحلامك في السعودية</h1>
-      <p>فلل وشقق وأراضٍ ودور مختارة بعناية في الرياض وجدة والدمام ومكة والمدينة وأكثر. تواصل مباشرة مع البائع عبر واتساب.</p>
+      <p>فلل وشقق وأراضٍ ودور مختارة بعناية في الرياض وجدة والدمام ومكة والمدينة وأكثر. تواصل مباشرة مع البائع عبر
+        واتساب.</p>
       <div class="hero-stats">
         <div class="stat"><b id="stat-total">8</b><span>عقار متاح</span></div>
         <div class="stat"><b id="stat-cities">8</b><span>مدن مختلفة</span></div>
@@ -460,7 +1064,11 @@
         </div>
 
         <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
           <input type="text" id="search" placeholder="ابحث بالمدينة أو الحي أو العنوان..." />
         </div>
 
@@ -469,7 +1077,10 @@
         </select>
 
         <button class="adv-toggle" id="advToggle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 8 12 16 20 8"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="4 8 12 16 20 8" />
+          </svg>
           فلاتر متقدمة
         </button>
       </div>
@@ -516,7 +1127,11 @@
       <!-- صف سفلي: إعادة تعيين -->
       <div class="toolbar-footer">
         <button class="reset-btn" id="resetBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
           إعادة تعيين الفلاتر
         </button>
       </div>
@@ -533,7 +1148,12 @@
 
     <!-- حالة لا توجد نتائج -->
     <div class="no-results" id="noResults">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        <line x1="8" y1="11" x2="14" y2="11" />
+      </svg>
       <h3>لا توجد نتائج مطابقة</h3>
       <p>جرّب تعديل الفلاتر أو اضغط "إعادة تعيين الفلاتر".</p>
     </div>
@@ -542,16 +1162,26 @@
   <!-- ===================== معرض الصور (Lightbox) ===================== -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="معرض صور العقار">
     <button class="lb-close" id="lbClose" aria-label="إغلاق المعرض">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
     </button>
     <div class="lb-counter" id="lbCounter">1 / 5</div>
     <div class="lb-stage">
       <button class="lb-nav lb-prev" id="lbPrev" aria-label="الصورة السابقة">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
       </button>
       <img class="lb-img" id="lbImg" src="" alt="صورة العقار" />
       <button class="lb-nav lb-next" id="lbNext" aria-label="الصورة التالية">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
       </button>
     </div>
     <div class="lb-dots" id="lbDots"></div>
@@ -571,22 +1201,43 @@
         </div>
         <div class="socials">
           <a href="#" class="social" aria-label="واتساب" title="واتساب">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.42 15.13L2 22l5-1.3A9.9 9.9 0 1 0 12.04 2Zm0 18a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3 .78.8-2.92-.2-.3A8.1 8.1 0 1 1 12.04 20Zm4.44-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12.04 2a9.9 9.9 0 0 0-8.42 15.13L2 22l5-1.3A9.9 9.9 0 1 0 12.04 2Zm0 18a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3 .78.8-2.92-.2-.3A8.1 8.1 0 1 1 12.04 20Zm4.44-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z" />
+            </svg>
           </a>
           <a href="#" class="social" aria-label="تويتر / X" title="تويتر / X">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.22-6.82-5.97 6.82H1.66l7.73-8.83L1.24 2.25h6.82l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.01 4.13H5.05l12.03 15.64Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.22-6.82-5.97 6.82H1.66l7.73-8.83L1.24 2.25h6.82l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.01 4.13H5.05l12.03 15.64Z" />
+            </svg>
           </a>
           <a href="#" class="social" aria-label="انستقرام" title="انستقرام">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5.5" />
+              <circle cx="12" cy="12" r="4" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
           </a>
           <a href="#" class="social" aria-label="سناب شات" title="سناب شات">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.02 2c1.86.02 3.5.9 4.4 2.62.5.96.4 2.06.35 3.1-.02.28.06.4.32.5.28.1.56.02.82-.08.3-.12.62-.2.92-.02.42.26.36.78.02 1.1-.32.3-.76.44-1.16.62-.28.12-.36.28-.24.56.5 1.2 1.28 2.16 2.5 2.7.28.12.58.2.88.26.4.08.5.32.36.68-.24.62-1.06.86-1.64 1-.24.06-.28.16-.3.38-.02.2-.06.4-.14.58-.1.22-.28.28-.5.24-.44-.08-.88-.18-1.32-.16-.5.02-.94.2-1.32.52-.42.34-.82.7-1.34.9-1.06.42-2.1.28-3.06-.28-.42-.24-.8-.56-1.26-.74-.6-.24-1.22-.18-1.84-.06-.3.06-.6.14-.86-.08-.2-.18-.24-.44-.28-.7-.04-.26-.12-.36-.4-.42-.5-.12-1.2-.3-1.5-.78-.24-.38-.02-.66.4-.76 1.5-.36 2.5-1.32 3.06-2.74.14-.34.02-.5-.28-.62-.4-.16-.82-.3-1.14-.6-.36-.34-.4-.84.02-1.12.3-.2.64-.1.96.02.26.1.54.18.82.08.26-.1.34-.22.32-.5-.06-1.04-.16-2.14.34-3.1C8.5 2.9 10.16 2.02 12.02 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12.02 2c1.86.02 3.5.9 4.4 2.62.5.96.4 2.06.35 3.1-.02.28.06.4.32.5.28.1.56.02.82-.08.3-.12.62-.2.92-.02.42.26.36.78.02 1.1-.32.3-.76.44-1.16.62-.28.12-.36.28-.24.56.5 1.2 1.28 2.16 2.5 2.7.28.12.58.2.88.26.4.08.5.32.36.68-.24.62-1.06.86-1.64 1-.24.06-.28.16-.3.38-.02.2-.06.4-.14.58-.1.22-.28.28-.5.24-.44-.08-.88-.18-1.32-.16-.5.02-.94.2-1.32.52-.42.34-.82.7-1.34.9-1.06.42-2.1.28-3.06-.28-.42-.24-.8-.56-1.26-.74-.6-.24-1.22-.18-1.84-.06-.3.06-.6.14-.86-.08-.2-.18-.24-.44-.28-.7-.04-.26-.12-.36-.4-.42-.5-.12-1.2-.3-1.5-.78-.24-.38-.02-.66.4-.76 1.5-.36 2.5-1.32 3.06-2.74.14-.34.02-.5-.28-.62-.4-.16-.82-.3-1.14-.6-.36-.34-.4-.84.02-1.12.3-.2.64-.1.96.02.26.1.54.18.82.08.26-.1.34-.22.32-.5-.06-1.04-.16-2.14.34-3.1C8.5 2.9 10.16 2.02 12.02 2Z" />
+            </svg>
           </a>
           <a href="#" class="social" aria-label="تيك توك" title="تيك توك">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.07-2.82h-3.3v12.1a2.32 2.32 0 0 1-2.32 2.32 2.32 2.32 0 1 1 .7-4.53V9.5a5.65 5.65 0 0 0-.7-.05 5.66 5.66 0 1 0 5.66 5.66V8.9a7.53 7.53 0 0 0 4.4 1.4V7a4.28 4.28 0 0 1-3.07-1.18Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M16.6 5.82a4.28 4.28 0 0 1-1.07-2.82h-3.3v12.1a2.32 2.32 0 0 1-2.32 2.32 2.32 2.32 0 1 1 .7-4.53V9.5a5.65 5.65 0 0 0-.7-.05 5.66 5.66 0 1 0 5.66 5.66V8.9a7.53 7.53 0 0 0 4.4 1.4V7a4.28 4.28 0 0 1-3.07-1.18Z" />
+            </svg>
           </a>
           <a href="mailto:info@example.com" class="social" aria-label="بريد إلكتروني" title="بريد إلكتروني">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,7 12,13 2,7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <polyline points="22,7 12,13 2,7" />
+            </svg>
           </a>
         </div>
       </div>
@@ -604,7 +1255,7 @@
         id: 101, type: 'فيلا', title: 'فيلا فاخرة بتشطيب راقٍ',
         city: 'الرياض', district: 'حي الياسمين',
         price: 2850000, beds: 6, baths: 7, area: 500, tag: 'مميز',
-        phone: '966500000101', lat: 24.8247, lng: 46.6390,
+        phone: '966536308837', lat: 24.8247, lng: 46.6390,
         images: [
           'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=70',
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=70',
@@ -617,7 +1268,7 @@
         id: 102, type: 'شقة', title: 'شقة عصرية بإطلالة على الكورنيش',
         city: 'جدة', district: 'حي الشاطئ',
         price: 950000, beds: 3, baths: 3, area: 180, tag: 'جديد',
-        phone: '966500000102', lat: 21.5810, lng: 39.1440,
+        phone: '966536308837', lat: 21.5810, lng: 39.1440,
         images: [
           'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=70',
           'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=70',
@@ -630,7 +1281,7 @@
         id: 103, type: 'أrض', title: 'أرض سكنية على شارعين', // سيُصحّح أدناه
         city: 'الدمام', district: 'حي الشعلة',
         price: 1150000, beds: 0, baths: 0, area: 900, tag: '',
-        phone: '966500000103', lat: 26.4207, lng: 50.0888,
+        phone: '966536308837', lat: 26.4207, lng: 50.0888,
         images: [
           'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=70',
           'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=70',
@@ -642,7 +1293,7 @@
         id: 104, type: 'دور', title: 'دور أرضي مستقل بمدخلين',
         city: 'الخبر', district: 'حي اليرموك',
         price: 1050000, beds: 4, baths: 4, area: 320, tag: 'مميز',
-        phone: '966500000104', lat: 26.2794, lng: 50.2083,
+        phone: '966536308837', lat: 26.2794, lng: 50.2083,
         images: [
           'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=70',
           'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=70',
@@ -655,7 +1306,7 @@
         id: 105, type: 'فيلا', title: 'فيلا حديثة قرب الحرم',
         city: 'مكة', district: 'حي العزيزية',
         price: 3600000, beds: 5, baths: 6, area: 460, tag: 'جديد',
-        phone: '966500000105', lat: 21.3891, lng: 39.8579,
+        phone: '966536308837', lat: 21.3891, lng: 39.8579,
         images: [
           'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=70',
           'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=70',
@@ -668,7 +1319,7 @@
         id: 106, type: 'شقة', title: 'شقة تمليك واسعة للعائلات',
         city: 'المدينة', district: 'حي قباء',
         price: 720000, beds: 4, baths: 3, area: 200, tag: '',
-        phone: '966500000106', lat: 24.5247, lng: 39.5692,
+        phone: '966536308837', lat: 24.5247, lng: 39.5692,
         images: [
           'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=70',
           'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=70',
@@ -681,7 +1332,7 @@
         id: 107, type: 'فيلا', title: 'فيلا بمسبح وحديقة خاصة',
         city: 'الجبيل', district: 'حي الفناتير',
         price: 2100000, beds: 5, baths: 5, area: 420, tag: 'مميز',
-        phone: '966500000107', lat: 27.0046, lng: 49.6461,
+        phone: '966536308837', lat: 27.0046, lng: 49.6461,
         images: [
           'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=70',
           'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&q=70',
@@ -694,7 +1345,7 @@
         id: 108, type: 'أرض', title: 'أرض تجارية على طريق رئيسي',
         city: 'تبوك', district: 'حي المروج',
         price: 680000, beds: 0, baths: 0, area: 750, tag: 'جديد',
-        phone: '966500000108', lat: 28.3838, lng: 36.5550,
+        phone: '966536308837', lat: 28.3838, lng: 36.5550,
         images: [
           'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=70',
           'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=70',
@@ -723,19 +1374,19 @@
 
     /* أدوات مساعدة — أرقام إنجليزية دائماً عبر en-US */
     const nf = (n) => Number(n).toLocaleString('en-US');
-    const $  = (sel) => document.querySelector(sel);
+    const $ = (sel) => document.querySelector(sel);
 
-    const grid        = $('#grid');
-    const noResults   = $('#noResults');
-    const countEl     = $('#count');
+    const grid = $('#grid');
+    const noResults = $('#noResults');
+    const countEl = $('#count');
     const searchInput = $('#search');
-    const citySelect  = $('#citySelect');
-    const priceMinEl  = $('#priceMin');
-    const priceMaxEl  = $('#priceMax');
-    const areaMinEl   = $('#areaMin');
-    const areaMaxEl   = $('#areaMax');
-    const priceHint   = $('#priceHint');
-    const areaHint    = $('#areaHint');
+    const citySelect = $('#citySelect');
+    const priceMinEl = $('#priceMin');
+    const priceMaxEl = $('#priceMax');
+    const areaMinEl = $('#areaMin');
+    const areaMaxEl = $('#areaMax');
+    const priceHint = $('#priceHint');
+    const areaHint = $('#areaHint');
 
     /* حالة الفلاتر */
     const state = {
@@ -743,7 +1394,7 @@
       search: '',
       city: 'all',
       priceMin: null, priceMax: null,
-      areaMin: null,  areaMax: null,
+      areaMin: null, areaMax: null,
       beds: 0
     };
 
@@ -759,11 +1410,11 @@
       });
       // تلميحات النطاق (الحد الأدنى والأعلى المتوفر فعلياً)
       const prices = properties.map(p => p.price);
-      const areas  = properties.map(p => p.area);
+      const areas = properties.map(p => p.area);
       priceHint.textContent = `المتاح: ${nf(Math.min(...prices))} — ${nf(Math.max(...prices))} ريال`;
-      areaHint.textContent  = `المتاح: ${nf(Math.min(...areas))} — ${nf(Math.max(...areas))} م²`;
+      areaHint.textContent = `المتاح: ${nf(Math.min(...areas))} — ${nf(Math.max(...areas))} م²`;
       $('#stat-cities').textContent = nf(cities.length);
-      $('#stat-total').textContent  = nf(properties.length);
+      $('#stat-total').textContent = nf(properties.length);
     }
 
     /* =====================================================================
@@ -818,8 +1469,8 @@
         // البحث النصي
         if (term) {
           const hit = p.city.toLowerCase().includes(term) ||
-                      p.district.toLowerCase().includes(term) ||
-                      p.title.toLowerCase().includes(term);
+            p.district.toLowerCase().includes(term) ||
+            p.title.toLowerCase().includes(term);
           if (!hit) return false;
         }
         // نطاق السعر
@@ -864,8 +1515,8 @@
     const numOrNull = (v) => (v === '' || v == null || isNaN(Number(v))) ? null : Number(v);
     priceMinEl.addEventListener('input', (e) => { state.priceMin = numOrNull(e.target.value); render(); });
     priceMaxEl.addEventListener('input', (e) => { state.priceMax = numOrNull(e.target.value); render(); });
-    areaMinEl.addEventListener('input',  (e) => { state.areaMin  = numOrNull(e.target.value); render(); });
-    areaMaxEl.addEventListener('input',  (e) => { state.areaMax  = numOrNull(e.target.value); render(); });
+    areaMinEl.addEventListener('input', (e) => { state.areaMin = numOrNull(e.target.value); render(); });
+    areaMaxEl.addEventListener('input', (e) => { state.areaMax = numOrNull(e.target.value); render(); });
 
     /* أزرار الغرف السريعة */
     $('#bedsBtns').addEventListener('click', (e) => {
@@ -923,15 +1574,15 @@
     /* =====================================================================
        معرض الصور (Lightbox)
        ===================================================================== */
-    const lightbox  = $('#lightbox');
-    const lbImg     = $('#lbImg');
+    const lightbox = $('#lightbox');
+    const lbImg = $('#lbImg');
     const lbCounter = $('#lbCounter');
-    const lbThumbs  = $('#lbThumbs');
-    const lbDots    = $('#lbDots');
-    const lbStage   = document.querySelector('.lb-stage');
+    const lbThumbs = $('#lbThumbs');
+    const lbDots = $('#lbDots');
+    const lbStage = document.querySelector('.lb-stage');
 
     let currentImages = [];
-    let currentIndex  = 0;
+    let currentIndex = 0;
 
     function openLightbox(id) {
       const p = properties.find(x => x.id === id);
@@ -952,7 +1603,7 @@
       currentIndex = (index + total) % total;   // تنقّل دائري
       // تصفير أي إزاحة ناتجة عن السحب باللمس قبل إعادة تشغيل أنيميشن الظهور
       lbImg.style.transition = '';
-      lbImg.style.transform  = '';
+      lbImg.style.transform = '';
       lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = '';
       lbImg.src = currentImages[currentIndex];
       lbCounter.textContent = `${nf(currentIndex + 1)} / ${nf(total)}`;
@@ -1028,7 +1679,7 @@
       if (isHorizontal && Math.abs(deltaX) > SWIPE_THRESHOLD) {
         // RTL: يسار (dx<0) = التالي، يمين (dx>0) = السابق
         if (deltaX < 0) nextImage();
-        else            prevImage();
+        else prevImage();
       } else {
         // لم تتجاوز العتبة: أرجع الصورة لمكانها بسلاسة
         lbImg.style.transform = 'translateX(0)';
@@ -1036,9 +1687,9 @@
     });
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape')          closeLightbox();
+      if (e.key === 'Escape') closeLightbox();
       else if (e.key === 'ArrowRight') prevImage();  // RTL: يمين = السابق
-      else if (e.key === 'ArrowLeft')  nextImage();  // RTL: يسار = التالي
+      else if (e.key === 'ArrowLeft') nextImage();  // RTL: يسار = التالي
     });
 
     /* =====================================================================
@@ -1048,4 +1699,5 @@
     render();
   </script>
 </body>
+
 </html>
