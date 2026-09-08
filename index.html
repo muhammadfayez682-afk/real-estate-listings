@@ -161,7 +161,7 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow-md);
       padding: 18px;
-      margin-top: -34px;
+      margin-top: 22px;
       position: relative;
       z-index: 5;
     }
@@ -1030,6 +1030,91 @@
     body.lb-lock {
       overflow: hidden;
     }
+
+    [hidden] { display: none !important; }
+
+    /* ===================== تبويبات العرض (عقارات / تحليلات) ===================== */
+    .view-tabs {
+      display: flex; gap: 8px; justify-content: center;
+      flex-wrap: wrap; margin-top: -30px;
+      position: relative; z-index: 6;   /* تطفو فوق الهيدر وأعلى من شريط الأدوات */
+    }
+    .view-tab {
+      font-family: inherit; font-size: 0.95rem; font-weight: 700;
+      color: var(--text-soft); background: var(--surface);
+      border: 1px solid var(--border); padding: 11px 22px;
+      border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s var(--ease);
+    }
+    .view-tab svg { width: 18px; height: 18px; }
+    .view-tab:hover { color: var(--brand); border-color: var(--brand); }
+    .view-tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    /* ===================== لوحة التحليلات ===================== */
+    .dash { padding-bottom: 40px; }
+    .dash-head { margin: 28px 0 20px; }
+    .dash-head h2 { font-size: 1.35rem; font-weight: 800; }
+    .dash-head p { color: var(--text-soft); font-size: 0.92rem; }
+
+    /* بطاقات KPI */
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-bottom: 26px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);
+      display: flex; gap: 14px; align-items: center;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+    .kpi:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .kpi-icon {
+      width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+      background: var(--surface-2); color: var(--brand);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .kpi-icon svg { width: 24px; height: 24px; }
+    .kpi b { display: block; font-size: 1.6rem; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .kpi span { font-size: 0.85rem; color: var(--text-soft); }
+
+    /* شبكة اللوحات */
+    .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 760px) { .dash-grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm);
+    }
+    .panel h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+    .panel h3 svg { width: 18px; height: 18px; color: var(--gold); }
+
+    /* أعمدة أفقية */
+    .hbar { margin-bottom: 15px; }
+    .hbar:last-child { margin-bottom: 0; }
+    .hbar-top { display: flex; justify-content: space-between; gap: 10px; font-size: 0.88rem; margin-bottom: 6px; }
+    .hbar-top .label { color: var(--text); font-weight: 500; }
+    .hbar-top .label small { color: var(--text-soft); }
+    .hbar-top .val { color: var(--text-soft); font-weight: 700; flex-shrink: 0; }
+    .hbar-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .hbar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); transition: width 0.7s var(--ease); }
+    .hbar-fill.gold { background: linear-gradient(90deg, var(--gold), var(--gold-soft)); }
+
+    /* أعمدة عمودية (الفئات العمرية) */
+    .vbars { display: flex; align-items: flex-end; gap: 10px; height: 190px; padding-top: 10px; }
+    .vbar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; }
+    .vbar-val { font-size: 0.78rem; font-weight: 700; color: var(--brand); }
+    .vbar-col { width: 100%; max-width: 40px; background: linear-gradient(180deg, var(--brand-2), var(--brand)); border-radius: 8px 8px 0 0; transition: height 0.7s var(--ease); }
+    .vbar-label { font-size: 0.75rem; color: var(--text-soft); white-space: nowrap; }
+
+    /* حلقات نسبة الأجهزة */
+    .rings { display: flex; gap: 18px; justify-content: space-around; flex-wrap: wrap; }
+    .ring { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .ring-wrap { position: relative; width: 92px; height: 92px; }
+    .ring-wrap svg { transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 8; }
+    .ring-fg { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dasharray 0.8s var(--ease); }
+    .ring-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; color: var(--text); }
+    .ring-label { font-size: 0.85rem; color: var(--text-soft); font-weight: 600; }
+
+    .dash-note { text-align: center; color: var(--text-soft); font-size: 0.8rem; margin-top: 26px; opacity: 0.85; }
   </style>
 </head>
 
@@ -1051,6 +1136,20 @@
   </header>
 
   <main class="container">
+    <!-- تبويبات العرض: العقارات / لوحة التحليلات -->
+    <div class="view-tabs" id="viewTabs">
+      <button class="view-tab active" data-view="listings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        العقارات
+      </button>
+      <button class="view-tab" data-view="analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        لوحة التحليلات
+      </button>
+    </div>
+
+    <!-- ===================== عرض العقارات ===================== -->
+    <div id="listingsView">
     <!-- شريط الأدوات -->
     <div class="toolbar">
       <!-- الفلاتر الأساسية -->
@@ -1157,6 +1256,58 @@
       <h3>لا توجد نتائج مطابقة</h3>
       <p>جرّب تعديل الفلاتر أو اضغط "إعادة تعيين الفلاتر".</p>
     </div>
+    </div><!-- /listingsView -->
+
+    <!-- ===================== لوحة تحليلات الزوّار (بيانات توضيحية) ===================== -->
+    <section class="dash" id="analyticsView" hidden>
+      <div class="dash-head">
+        <h2>لوحة تحليلات الزوّار</h2>
+        <p>نظرة عامة على أداء العقارات وسلوك الزوّار.</p>
+      </div>
+
+      <!-- بطاقات الأرقام الملخّصة -->
+      <div class="kpis" id="kpis"></div>
+
+      <div class="dash-grid">
+        <!-- العقارات الأكثر زيارة -->
+        <div class="panel">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            العقارات الأكثر زيارة
+          </h3>
+          <div id="topProps"></div>
+        </div>
+
+        <!-- مدن الزوّار -->
+        <div class="panel">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            مدن الزوّار
+          </h3>
+          <div id="visCities"></div>
+        </div>
+
+        <!-- الفئات العمرية -->
+        <div class="panel">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            الفئات العمرية للزوّار
+          </h3>
+          <div class="vbars" id="ageGroups"></div>
+        </div>
+
+        <!-- نوع الجهاز -->
+        <div class="panel">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+            نوع الجهاز
+          </h3>
+          <div class="rings" id="devices"></div>
+        </div>
+      </div>
+
+      <div class="dash-note">* بيانات توضيحية للعرض فقط</div>
+    </section>
   </main>
 
   <!-- ===================== معرض الصور (Lightbox) ===================== -->
@@ -1356,6 +1507,56 @@
     ];
     // تصحيح نوع العقار 103 (أرض)
     properties[2].type = 'أرض';
+
+    /* =====================================================================
+       بيانات تحليلات الزوّار — وهمية ثابتة لغرض العرض والتوضيح فقط
+       (لا ربط خارجي ولا خادم). كل الأرقام إنجليزية.
+       ===================================================================== */
+    const analyticsData = {
+      // أرقام ملخّصة لبطاقات KPI العلوية
+      summary: {
+        totalVisits:    48920,   // إجمالي الزيارات
+        uniqueVisitors: 31450,   // الزوّار الفريدون
+        avgSession:     '3:42'   // متوسط مدة الجلسة (دقيقة:ثانية)
+      },
+      // العقارات الأكثر زيارة — مرتّبة تنازلياً حسب المشاهدات
+      topProperties: [
+        { title: 'فيلا فاخرة بتشطيب راقٍ',            city: 'الرياض',   views: 4820 },
+        { title: 'فيلا حديثة قرب الحرم',              city: 'مكة',      views: 4310 },
+        { title: 'شقة عصرية بإطلالة على الكورنيش',    city: 'جدة',      views: 3980 },
+        { title: 'فيلا بمسبح وحديقة خاصة',            city: 'الجبيل',   views: 3550 },
+        { title: 'دور أرضي مستقل بمدخلين',            city: 'الخبر',    views: 2890 },
+        { title: 'شقة تمليك واسعة للعائلات',          city: 'المدينة',  views: 2540 },
+        { title: 'أرض سكنية على شارعين',              city: 'الدمام',   views: 2100 },
+        { title: 'أرض تجارية على طريق رئيسي',         city: 'تبوك',     views: 1760 }
+      ],
+      // مدن الزوّار
+      visitorCities: [
+        { city: 'الرياض',  visitors: 9800 },
+        { city: 'جدة',     visitors: 7200 },
+        { city: 'الدمام',  visitors: 4650 },
+        { city: 'مكة',     visitors: 3900 },
+        { city: 'المدينة', visitors: 2600 },
+        { city: 'الخبر',   visitors: 2100 },
+        { city: 'تبوك',    visitors: 1450 },
+        { city: 'أبها',    visitors: 980  }
+      ],
+      // الفئات العمرية (مجموع النسب = 100)
+      ageGroups: [
+        { range: '18-24', percent: 14 },
+        { range: '25-34', percent: 33 },
+        { range: '35-44', percent: 26 },
+        { range: '45-54', percent: 15 },
+        { range: '55-64', percent: 8  },
+        { range: '+65',   percent: 4  }
+      ],
+      // نوع الجهاز (مجموع النسب = 100)
+      devices: [
+        { type: 'جوال',    percent: 68 },
+        { type: 'كمبيوتر', percent: 24 },
+        { type: 'تابلت',   percent: 8  }
+      ]
+    };
 
     /* =====================================================================
        أيقونات SVG مستخدمة في البطاقات
@@ -1690,6 +1891,111 @@
       if (e.key === 'Escape') closeLightbox();
       else if (e.key === 'ArrowRight') prevImage();  // RTL: يمين = السابق
       else if (e.key === 'ArrowLeft') nextImage();  // RTL: يسار = التالي
+    });
+
+    /* =====================================================================
+       لوحة التحليلات — رسم بـ HTML/CSS/SVG خالص
+       ===================================================================== */
+    const dashIcons = {
+      visits: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+      users:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      clock:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+    };
+
+    let dashboardBuilt = false;
+
+    function renderDashboard() {
+      const d = analyticsData;
+
+      // بطاقات KPI
+      const kpis = [
+        { icon: dashIcons.visits, val: nf(d.summary.totalVisits),    label: 'إجمالي الزيارات' },
+        { icon: dashIcons.users,  val: nf(d.summary.uniqueVisitors), label: 'الزوّار الفريدون' },
+        { icon: dashIcons.clock,  val: d.summary.avgSession,         label: 'متوسط مدة الجلسة (دقيقة)' }
+      ];
+      $('#kpis').innerHTML = kpis.map(k => `
+        <div class="kpi">
+          <div class="kpi-icon">${k.icon}</div>
+          <div><b>${k.val}</b><span>${k.label}</span></div>
+        </div>`).join('');
+
+      // العقارات الأكثر زيارة — أعمدة أفقية
+      const maxViews = Math.max(...d.topProperties.map(p => p.views));
+      $('#topProps').innerHTML = d.topProperties.map(p => {
+        const w = (p.views / maxViews * 100).toFixed(1);
+        return `
+          <div class="hbar">
+            <div class="hbar-top">
+              <span class="label">${p.title} <small>— ${p.city}</small></span>
+              <span class="val">${nf(p.views)}</span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:${w}%"></div></div>
+          </div>`;
+      }).join('');
+
+      // مدن الزوّار — أعمدة أفقية (ذهبية)
+      const maxVis = Math.max(...d.visitorCities.map(c => c.visitors));
+      $('#visCities').innerHTML = d.visitorCities.map(c => {
+        const w = (c.visitors / maxVis * 100).toFixed(1);
+        return `
+          <div class="hbar">
+            <div class="hbar-top">
+              <span class="label">${c.city}</span>
+              <span class="val">${nf(c.visitors)}</span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill gold" style="width:${w}%"></div></div>
+          </div>`;
+      }).join('');
+
+      // الفئات العمرية — أعمدة عمودية
+      const maxAge = Math.max(...d.ageGroups.map(a => a.percent));
+      $('#ageGroups').innerHTML = d.ageGroups.map(a => {
+        const h = Math.round(a.percent / maxAge * 150);  // ارتفاع بالبكسل
+        return `
+          <div class="vbar">
+            <span class="vbar-val">${nf(a.percent)}%</span>
+            <div class="vbar-col" style="height:${h}px"></div>
+            <span class="vbar-label">${a.range}</span>
+          </div>`;
+      }).join('');
+
+      // نوع الجهاز — حلقات نسبة مئوية (SVG)
+      const r = 34, circ = 2 * Math.PI * r;
+      const ringColors = ['var(--brand)', 'var(--gold)', 'var(--brand-2)'];
+      $('#devices').innerHTML = d.devices.map((dev, i) => {
+        const dash = (dev.percent / 100 * circ).toFixed(1);
+        return `
+          <div class="ring">
+            <div class="ring-wrap">
+              <svg width="92" height="92" viewBox="0 0 92 92">
+                <circle class="ring-bg" cx="46" cy="46" r="${r}"></circle>
+                <circle class="ring-fg" cx="46" cy="46" r="${r}"
+                        style="stroke:${ringColors[i % ringColors.length]};stroke-dasharray:${dash} ${circ.toFixed(1)}"></circle>
+              </svg>
+              <div class="ring-pct">${nf(dev.percent)}%</div>
+            </div>
+            <div class="ring-label">${dev.type}</div>
+          </div>`;
+      }).join('');
+    }
+
+    /* التبديل بين تبويب العقارات ولوحة التحليلات */
+    const listingsView  = $('#listingsView');
+    const analyticsView = $('#analyticsView');
+    $('#viewTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.view-tab');
+      if (!tab) return;
+      document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      if (tab.dataset.view === 'analytics') {
+        if (!dashboardBuilt) { renderDashboard(); dashboardBuilt = true; }
+        listingsView.hidden = true;
+        analyticsView.hidden = false;
+      } else {
+        analyticsView.hidden = true;
+        listingsView.hidden = false;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     /* =====================================================================
